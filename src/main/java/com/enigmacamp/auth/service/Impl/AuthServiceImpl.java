@@ -49,7 +49,7 @@ AuthRepository authRepository;
 	public LoginResponse login(LoginRequest loginRequest) {
 		Authentication authentication = authenticationManager.authenticate(
 				new UsernamePasswordAuthenticationToken(
-						loginRequest.email(), loginRequest.password()
+						loginRequest.username(), loginRequest.password()
 				)
 		);
 		String token = jwtUtil.generateToken(authentication);
@@ -60,5 +60,15 @@ AuthRepository authRepository;
 	public Member saveMember(Member member) {
 		return authRepository.save(member);
 	}
-	
+
+	@Override
+	public boolean validateToken(String header) {
+		if (header == null || !header.startsWith("Bearer ")){
+			return false;
+		}
+		String token = header.substring(7);
+		return jwtUtil.validateToken(token);
+	}
+
+
 }

@@ -1,7 +1,7 @@
 package com.enigmacamp.auth.dto.request;
 
 public record LoginRequest (
-		String email,
+		String username,
 		String password
 ){
 }

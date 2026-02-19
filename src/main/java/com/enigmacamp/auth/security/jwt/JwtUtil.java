@@ -11,8 +11,11 @@ import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.security.Key;
+import java.security.KeyRep;
 import java.util.Date;
 import java.util.List;
+
+import static java.security.KeyRep.Type.SECRET;
 
 @Component
 public class JwtUtil {
@@ -58,6 +61,15 @@ public class JwtUtil {
 				.getPayload()
 				.getSubject();
 	}
-	
+
+	public boolean validateToken(String token){
+		try {
+			getClaims(token);
+			return true;
+		} catch (Exception e) {
+			System.out.println("Token tidak valid: " + e.getMessage());
+		}
+		return false;
+	}
 }
 

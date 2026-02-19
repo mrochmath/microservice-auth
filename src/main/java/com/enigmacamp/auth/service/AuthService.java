@@ -9,5 +9,6 @@ public interface AuthService {
 	void register(RegisterRequest registerRequest);
 	LoginResponse login(LoginRequest loginRequest);
 	Member saveMember(Member member);
+	boolean validateToken(String header);
 }
 
